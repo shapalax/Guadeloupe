@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гваделупа 2026–2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--radius:16px;--shadow:0 8px 22px rgba(0,0,0,.18)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;height:100%;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(to bottom,#cceeff,#ffd6e8);color:#222;overflow:hidden}
+header{position:relative;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:linear-gradient(90deg,#00c6ff 0%,#42d6c7 48%,#ffb4d8 100%);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.15);border-bottom-left-radius:12px;border-bottom-right-radius:12px;min-height:64px}
+.main-title{font-family:'Great Vibes',cursive;font-size:clamp(2rem,6vw,4.2rem);margin:0;line-height:1;text-shadow:1px 1px 3px rgba(0,0,0,.25)}
+.weather{display:flex;flex-direction:column;align-items:center;background:rgba(0,0,0,.4);padding:6px 12px;border-radius:12px;font-size:.8em;min-width:94px;text-align:center;color:#fff;backdrop-filter:blur(4px)}
+.weather span{font-weight:bold;font-size:1.1em}
+#slider{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;height:calc(100dvh - 64px);padding:10px 0 16px;-webkit-overflow-scrolling:touch}
+.day-card{flex:0 0 min(90%,760px);scroll-snap-align:center;background:#fff;border-radius:16px;margin:0 10px;padding:20px;box-shadow:var(--shadow);overflow-y:auto;-webkit-overflow-scrolling:touch;height:100%;min-height:200px}
+.image-gallery{display:flex;flex-direction:column;gap:8px}
+.big-img{width:100%;height:240px;object-fit:cover;border-radius:12px;cursor:zoom-in}
+.small-row{display:flex;gap:8px}
+.small-row img{width:calc((100% - 8px)/2);height:125px;object-fit:cover;border-radius:12px;cursor:zoom-in}
+.day-head h2{margin:0 0 10px;font-size:1.18em;color:#333}
+.day-body{font-size:.95em;line-height:1.5;color:#444;margin-top:10px;padding-bottom:30px}
+.route-box{background:#f4f9fc;border:1px solid #d5e8f2;border-radius:12px;padding:12px;margin:12px 0}
+.route-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;font-size:.9em}
+.route-meta span{background:#fff;border:1px solid #dcebf2;padding:4px 10px;border-radius:8px}
+.day-map{width:100%;height:210px;border-radius:10px;border:1px solid #cfe0ea}
+a{color:#087fa5;text-decoration:none}a:hover{text-decoration:underline}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;justify-content:center;align-items:center;z-index:10000}
+#overlay img{max-width:95%;max-height:95%;border-radius:12px;cursor:pointer}
+@media(max-width:430px){header{min-height:58px;padding:8px 12px}.main-title{font-size:2rem}.weather{font-size:.72em;min-width:78px;padding:5px 8px}#slider{height:calc(100dvh - 58px)}.day-card{flex-basis:92%;padding:15px}.big-img{height:205px}.small-row img{height:105px}}
+</style>
+</head>
+<body>
+<header>
+  <h1 class="main-title">Гваделупа 2026–2027</h1>
+  <div class="weather" id="weather">Погода в Sainte-Anne<br><span id="temp">--°C</span></div>
+</header>
+
+<div id="slider">
+  <section class="day-card" data-date="2026-12-31" data-from="16.265,-61.531" data-to="16.2265327,-61.4140243" data-from-label="Аэропорт PTP" data-to-label="Жильё Franck (Sainte-Anne)" data-dist="~22 км" data-time="30–40 мин">
+    <div class="day-head"><h2>День 1 — 31 дек (чт) — Прилёт в темноте и заселение</h2></div>
+    <div class="image-gallery">
+      <img src="https://www.wlaps.com/wp-content/uploads/2016/03/3-vue-mer-plage-de-bois-jolan-guadeloupe.jpg" class="big-img" alt="Sainte-Anne">
+      <div class="small-row">
+        <img src="https://www.franciaturismo.net/wp-content/uploads/sites/4/guadalupa-plage-caravelle-hd.jpg" alt="Пляж">
+        <img src="https://www.lesilesdeguadeloupe.com/app/uploads/2025/12/pointe-des-chateaux-saint-francois-grande-terre-guadeloupe-27040-aurelien-brusini-min.webp" alt="Побережье">
+      </div>
+    </div>
+    <div class="day-body">
+      <p>Прилёт в 17:00 (TX0542), получение авто с детским креслом/бустером и переезд к Franck. Заранее уточните код/ключ на случай задержки и где купить еду в новогодний вечер.</p>
+      <div class="route-box"></div>
+    </div>
+  </section>
+
+  <section class="day-card" data-date="2027-01-01" data-from="16.2265327,-61.4140243" data-to="16.237,-61.354" data-from-label="Жильё Sainte-Anne" data-to-label="Plage de Bois Jolan" data-dist="~8 км" data-time="12–18 мин">
+    <div class="day-head"><h2>День 2 — 1 янв (пт) — Пляж Bois Jolan</h2></div>
+    <div class="image-gallery">
+      <img src="https://www.wlaps.com/wp-content/uploads/2016/03/3-vue-mer-plage-de-bois-jolan-guadeloupe.jpg" class="big-img" alt="Bois Jolan">
+      <div class="small-row">
+        <img src="https://www.franciaturismo.net/wp-content/uploads/sites/4/guadalupa-plage-caravelle-hd.jpg" alt="Лагуна">
+        <img src="https://www.onesteptotheworld.com/wp-content/uploads/2023/11/Grande-Anse-Deshaies-plus-belles-plages-de-Guadeloupe-1024x701.jpg" alt="Пальмы">
+      </div>
+    </div>
+    <div class="day-body">
+      <p>Первый день полного отдыха: мелкая вода, тень, продукты купленные заранее.</p>
+      <div class="route-box"></div>
+    </div>
+  </section>
+
+  <section class="day-card" data-date="2027-01-02" data-from="16.2265327,-61.4140243" data-to="16.235,-61.367" data-from-label="Жильё Sainte-Anne" data-to-label="Plage de la Caravelle" data-dist="~6 км" data-time="10–15 мин">
+    <div class="day-head"><h2>День 3 — 2 янв (сб) — Пляж La Caravelle</h2></div>
+    <div class="image-gallery">
+      <img src="https://www.franciaturismo.net/wp-content/uploads/sites/4/guadalupa-plage-caravelle-hd.jpg" class="big-img" alt="La Caravelle">
+      <div class="small-row">
+        <img src="https://www.wlaps.com/wp-content/uploads/2016/03/3-vue-mer-plage-de-bois-jolan-guadeloupe.jpg" alt="Вода">
+        <img src="https://www.lesilesdeguadeloupe.com/app/uploads/2025/12/pointe-des-chateaux-saint-francois-grande-terre-guadeloupe-27040-aurelien-brusini-min.webp" alt="Берег">
+      </div>
+    </div>
+    <div class="day-body">
+      <p>Второй пляжный день. Софи всё время в поле зрения у воды.</p>
+      <div class="route-box"></div>
+    </div>
+  </section>
+
+  <section class="day-card" data-date="2027-01-03" data-from="16.2265327,-61.4140243" data-to="16.252,-61.186" data-from-label="Жильё Sainte-Anne" data-to-label="Pointe des Châteaux" data-dist="~31 км" data-time="40–50 мин">
+    <div class="day-head"><h2>День 4 — 3 янв (вс) — Pointe des Châteaux до обеда</h2></div>
+    <div class="image-gallery">
+      <img src="https://www.lesilesdeguadeloupe.com/app/uploads/2025/12/pointe-des-chateaux-saint-francois-grande-terre-guadeloupe-27040-aurelien-brusini-min.webp" class="big-img" alt="Pointe des Châteaux">
+      <div class="small-row">
+        <img src="https://www.wlaps.com/wp-content/uploads/2016/03/3-vue-mer-plage-de-bois-jolan-guadeloupe.jpg" alt="Пляж">
+        <img src="https://www.franciaturismo.net/wp-content/uploads/sites/4/guadalupa-plage-caravelle-hd.jpg" alt="Лагуна">
+      </div>
+    </div>
+    <div class="day-body">
+      <p>Лёгкий выезд на мыс утром, ветрено — ребёнка за руку. Во второй половине дня отдых.</p>
+      <div class="route-box"></div>
+    </div>
+  </section>
+
+  <section class="day-card" data-date="2027-01-04" data-from="16.2265327,-61.4140243" data-to="16.167,-61.635" data-from-label="Жильё Sainte-Anne" data-to-label="Cascade aux Écrevisses / Mamelles" data-dist="~39 км" data-time="50–65 мин">
+    <div class="day-head"><h2>День 5 — 4 янв (пн) — Écrevisses и зоопарк Mamelles</h2></div>
+    <div class="image-gallery">
+      <img src="https://www.lesilesdeguadeloupe.com/app/uploads/2025/05/cascade-aux-ecrevisses-guadeloupe-guillaume-aricique-min-1-1024x688.webp" class="big-img" alt="Водопад">
+      <div class="small-row">
+        <img src="https://cdn.generationvoyage.fr/2024/12/parc-des-mamelles-guadeloupe-scaled.jpeg" alt="Зоопарк">
+        <img src="https://res.cloudinary.com/amenitiz/image/upload/c_fill%2Cq_90%2Cw_1100/v1718472037/awzngvpf6hnyaojknpc0.jpg" alt="Птицы">
+      </div>
+    </div>
+    <div class="day-body">
+      <p>Большой выезд в лес. Если хочется именно контакта с птицами, сверьте расписание кормления лорикетов в Valombreuse заранее.</p>
+      <div class="route-box"></div>
+    </div>
+  </section>
+
+  <section class="day-card" data-date="2027-01-05" data-from="16.2265327,-61.4140243" data-to="16.228,-61.383" data-from-label="Жильё Sainte-Anne" data-to-label="Рынок и пляж Sainte-Anne" data-dist="~4 км" data-time="8–12 мин">
+    <div class="day-head"><h2>День 6 — 5 янв (вт) — Пляж и рынок Sainte-Anne</h2></div>
+    <div class="image-gallery">
+      <img src="https://www.wlaps.com/wp-content/uploads/2016/03/3-vue-mer-plage-de-bois-jolan-guadeloupe.jpg" class="big-img" alt="Sainte-Anne">
+      <div class="small-row">
+        <img src="https://www.franciaturismo.net/wp-content/uploads/sites/4/guadalupa-plage-caravelle-hd.jpg" alt="Пляж">
+        <img src="https://www.onesteptotheworld.com/wp-content/uploads/2023/11/Grande-Anse-Deshaies-plus-belles-plages-de-Guadeloupe-1024x701.jpg" alt="Пальмы">
+      </div>
+    </div>
+    <div class="day-body">
+      <p>Разгрузка перед лодкой: рынок, фрукты, купание.</p>
+      <div class="route-box"></div>
+    </div>
+  </section>
+
+  <section class="day-card" data-date="2027-01-06" data-from="16.2265327,-61.4140243" data-to="16.251,-61.276" data-from-label="Жильё Sainte-Anne" data-to-label="Марина Saint-François (Petite-Terre)" data-dist="~21 км" data-time="25–30 мин">
+    <div class="day-head"><h2>День 7 — 6 янв (ср) — Petite-Terre: игуаны и черепахи</h2></div>
+    <div class="image-gallery">
+      <img src="https://images.squarespace-cdn.com/content/v1/51ae56bce4b08b4c6c9acbdc/1461085369806-K7YJBDFN9ILKB735LYLO/IMG_0525.png" class="big-img" alt="Игуана">
+      <div class="small-row">
+        <img src="https://www.wlaps.com/wp-content/uploads/2016/03/3-vue-mer-plage-de-bois-jolan-guadeloupe.jpg" alt="Лагуна">
+        <img src="https://www.lesilesdeguadeloupe.com/app/uploads/2025/12/pointe-des-chateaux-saint-francois-grande-terre-guadeloupe-27040-aurelien-brusini-min.webp" alt="Остров">
+      </div>
+    </div>
+    <div class="day-body">
+      <p>Морской день (проверьте с оператором допуск 5 лет и спасжилет). В заповеднике животных наблюдают без прикосновений и кормления.</p>
+      <div class="route-box"></div>
+    </div>
+  </section>
+
+  <section class="day-card" data-date="2027-01-07" data-from="16.2265327,-61.4140243" data-to="16.237,-61.354" data-from-label="Жильё Sainte-Anne" data-to-label="Пляж (отдых)" data-dist="~8 км" data-time="12–18 мин">
+    <div class="day-head"><h2>День 8 — 7 янв (чт) — Пляж и восстановление</h2></div>
+    <div class="image-gallery">
+      <img src="https://www.franciaturismo.net/wp-content/uploads/sites/4/guadalupa-plage-caravelle-hd.jpg" class="big-img" alt="Отдых">
+      <div class="small-row">
+        <img src="https://www.wlaps.com/wp-content/uploads/2016/03/3-vue-mer-plage-de-bois-jolan-guadeloupe.jpg" alt="Море">
+        <img src="https://www.onesteptotheworld.com/wp-content/uploads/2023/11/Grande-Anse-Deshaies-plus-belles-plages-de-Guadeloupe-1024x701.jpg" alt="Берег">
+      </div>
+    </div>
+    <div class="day-body">
+      <p>Спокойный день у воды перед паромом на Les Saintes.</p>
+      <div class="route-box"></div>
+    </div>
+  </section>
+
+  <section class="day-card" data-date="2027-01-08" data-from="16.2265327,-61.4140243" data-to="15.975,-61.645" data-from-label="Жильё Sainte-Anne" data-to-label="Порт Trois-Rivières (паром)" data-dist="~65 км" data-time="70–90 мин">
+    <div class="day-head"><h2>День 9 — 8 янв (пт) — Les Saintes (паром 9:15)</h2></div>
+    <div class="image-gallery">
+      <img src="https://www.frs-express.com/fileadmin/_processed_/4/c/csm_Guadeloupe_Les-Saintes_97cdca5d88.jpg" class="big-img" alt="Les Saintes">
+      <div class="small-row">
+        <img src="https://www.lefortnapoleon.com/wp-content/uploads/2024/07/a-propos-2.jpg" alt="Fort Napoléon">
+        <img src="https://www.lesilesdeguadeloupe.com/app/uploads/2025/12/pointe-des-chateaux-saint-francois-grande-terre-guadeloupe-27040-aurelien-brusini-min.webp" alt="Бухта">
+      </div>
+    </div>
+    <div class="day-body">
+      <p>Выезд не позже 07:15, чтобы спокойно успеть на рейс 9:15. Обратный рейс проверьте при покупке билетов.</p>
+      <div class="route-box"></div>
+    </div>
+  </section>
+
+  <section class="day-card" data-date="2027-01-09" data-from="16.2265327,-61.4140243" data-to="16.237,-61.354" data-from-label="Жильё Sainte-Anne" data-to-label="Пляж и сборы" data-dist="~8 км" data-time="12–18 мин">
+    <div class="day-head"><h2>День 10 — 9 янв (сб) — Пляж и сборы</h2></div>
+    <div class="image-gallery">
+      <img src="https://www.wlaps.com/wp-content/uploads/2016/03/3-vue-mer-plage-de-bois-jolan-guadeloupe.jpg" class="big-img" alt="Пляж">
+      <div class="small-row">
+        <img src="https://www.franciaturismo.net/wp-content/uploads/sites/4/guadalupa-plage-caravelle-hd.jpg" alt="Лагуна">
+        <img src="https://www.onesteptotheworld.com/wp-content/uploads/2023/11/Grande-Anse-Deshaies-plus-belles-plages-de-Guadeloupe-1024x701.jpg" alt="Пальмы">
+      </div>
+    </div>
+    <div class="day-body">
+      <p>Уточните у Franck время выселения на завтра, соберите чемоданы и проверьте документы Софи.</p>
+      <div class="route-box"></div>
+    </div>
+  </section>
+
+  <section class="day-card" data-date="2027-01-10" data-from="16.2265327,-61.4140243" data-to="16.265,-61.531" data-from-label="Жильё Sainte-Anne" data-to-label="Аэропорт PTP (вылет 19:30)" data-dist="~22 км" data-time="30–40 мин">
+    <div class="day-head"><h2>День 11 — 10 янв (вс) — Сдача авто и вылет</h2></div>
+    <div class="image-gallery">
+      <img src="https://www.onesteptotheworld.com/wp-content/uploads/2023/11/Grande-Anse-Deshaies-plus-belles-plages-de-Guadeloupe-1024x701.jpg" class="big-img" alt="Гваделупа">
+      <div class="small-row">
+        <img src="https://www.wlaps.com/wp-content/uploads/2016/03/3-vue-mer-plage-de-bois-jolan-guadeloupe.jpg" alt="Пляж">
+        <img src="https://www.franciaturismo.net/wp-content/uploads/sites/4/guadalupa-plage-caravelle-hd.jpg" alt="Берег">
+      </div>
+    </div>
+    <div class="day-body">
+      <p>Заправка, фото авто перед сдачей, вылет в 19:30 (TX0543).</p>
+      <div class="route-box"></div>
+    </div>
+  </section>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+fetch('https://api.open-meteo.com/v1/forecast?latitude=16.2265327&longitude=-61.4140243&current=temperature_2m&temperature_unit=celsius')
+  .then(r=>r.json()).then(d=>{const t=d?.current?.temperature_2m;if(t!==undefined)document.getElementById('temp').textContent=Math.round(t)+'°C';})
+  .catch(()=>{document.getElementById('temp').textContent='нет данных';});
+
+const overlay=document.createElement('div');overlay.id='overlay';
+const overlayImg=document.createElement('img');overlay.appendChild(overlayImg);document.body.appendChild(overlay);
+overlay.addEventListener('click',()=>overlay.style.display='none');
+document.addEventListener('click',e=>{if(e.target.tagName==='IMG'&&e.target.closest('.image-gallery')){overlayImg.src=e.target.src;overlay.style.display='flex';}});
+
+const fallbackImg='https://www.lesilesdeguadeloupe.com/app/uploads/2025/12/pointe-des-chateaux-saint-francois-grande-terre-guadeloupe-27040-aurelien-brusini-min.webp';
+document.querySelectorAll('.image-gallery img').forEach(img=>{
+  img.addEventListener('error',()=>{if(img.src!==fallbackImg)img.src=fallbackImg;});
+});
+
+window.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.day-card').forEach((card,idx)=>{
+    const [lat1,lng1]=card.dataset.from.split(',').map(Number);
+    const [lat2,lng2]=card.dataset.to.split(',').map(Number);
+    const box=card.querySelector('.route-box');
+    const gmapsUrl=`https://www.google.com/maps/dir/?api=1&origin=${lat1},${lng1}&destination=${lat2},${lng2}`;
+    box.innerHTML=`
+      <div class="route-meta">
+        <span><b>Откуда:</b> ${card.dataset.fromLabel}</span>
+        <span><b>Куда:</b> ${card.dataset.toLabel}</span>
+        <span><b>Расстояние:</b> ${card.dataset.dist}</span>
+        <span><b>В пути:</b> ${card.dataset.time}</span>
+        <a href="${gmapsUrl}" target="_blank">Открыть маршрут в Google Maps</a>
+      </div>
+      <div class="day-map" id="map-${idx}"></div>`;
+    const map=L.map(`map-${idx}`,{scrollWheelZoom:false});
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(map);
+    L.marker([lat1,lng1]).addTo(map).bindPopup(card.dataset.fromLabel);
+    L.marker([lat2,lng2]).addTo(map).bindPopup(card.dataset.toLabel);
+    const line=L.polyline([[lat1,lng1],[lat2,lng2]],{color:'#087fa5',weight:3,dashArray:'6,6'}).addTo(map);
+    map.fitBounds(line.getBounds(),{padding:[24,24]});
+  });
+
+  const today=new Date();
+  document.querySelectorAll('.day-card').forEach(card=>{
+    const s=card.dataset.date;
+    if(s&&new Date(s+'T12:00:00').toDateString()===today.toDateString())card.scrollIntoView({behavior:'smooth',inline:'center'});
+  });
+});
+</script>
+</body>
+</html>
